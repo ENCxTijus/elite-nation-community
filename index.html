@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Elite Nation Community | Roblox Gaming</title>
+  <meta name="description" content="Elite Nation Community — Roblox tournaments, announcements, and a place to connect with gamers.">
+  <style>
+    :root {
+      --bg: #090909;
+      --panel: #121212;
+      --panel2: #191714;
+      --gold: #e6b84f;
+      --gold2: #f7d98b;
+      --text: #f5f2e9;
+      --muted: #aaa49a;
+      --line: rgba(230,184,79,.2);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at 50% -15%, #3b2a0d 0, transparent 42%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 36px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); background: rgba(9,9,9,.86); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: .08em; }
+    .crest { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold); border-radius: 11px; font-size: 18px; box-shadow: 0 0 22px rgba(230,184,79,.12); }
+    .brand small { display: block; color: var(--muted); font-size: 9px; letter-spacing: .22em; font-weight: 700; margin-top: 2px; }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: 13px; }
+    .navlinks a:hover { color: var(--gold2); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; transition: .2s; border: 1px solid var(--gold); }
+    .btn.primary { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #171107; }
+    .btn.secondary { color: var(--gold2); background: rgba(230,184,79,.06); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(230,184,79,.16); }
+    .hero { text-align: center; padding: 105px 0 86px; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; color: var(--gold2); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; background: rgba(230,184,79,.06); }
+    h1 { font-size: clamp(42px, 8vw, 82px); line-height: .98; letter-spacing: -.055em; margin: 24px auto 18px; max-width: 850px; }
+    h1 span { color: var(--gold); text-shadow: 0 0 35px rgba(230,184,79,.2); }
+    .lead { color: var(--muted); max-width: 610px; margin: 0 auto 28px; line-height: 1.75; font-size: 16px; }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .hero-note { margin-top: 52px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; color: #c9c0ad; font-size: 12px; }
+    .hero-note b { color: var(--gold2); }
+    section { padding: 65px 0; }
+    .section-head { text-align: center; margin-bottom: 30px; }
+    .kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .2em; font-size: 10px; font-weight: 900; }
+    h2 { font-size: clamp(28px, 5vw, 42px); margin: 10px 0; letter-spacing: -.035em; }
+    .section-head p { color: var(--muted); margin: 0 auto; max-width: 560px; line-height: 1.7; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 60%), var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 24px; min-height: 190px; }
+    .card .icon { font-size: 25px; }
+    .card h3 { margin: 17px 0 8px; font-size: 18px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0; }
+    .banner { border: 1px solid var(--line); border-radius: 22px; padding: 36px; background: radial-gradient(circle at 90% 10%, rgba(230,184,79,.16), transparent 35%), var(--panel); display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .banner h2 { margin-top: 0; }
+    .banner p { color: var(--muted); line-height: 1.7; max-width: 570px; font-size: 14px; }
+    .notice { border-left: 3px solid var(--gold); padding: 14px 18px; background: rgba(230,184,79,.06); color: #d8d0bf; border-radius: 0 10px 10px 0; font-size: 13px; line-height: 1.6; margin-top: 18px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: 12px; }
+    .foot { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 720px) {
+      .navlinks { display: none; }
+      .hero { padding: 78px 0 60px; }
+      .grid { grid-template-columns: 1fr; }
+      .banner { flex-direction: column; align-items: flex-start; padding: 25px; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#">
+          <span class="crest">EN</span>
+          <span>ELITE NATION<small>COMMUNITY</small></span>
+        </a>
+        <div class="navlinks">
+          <a href="#about">About</a><a href="#features">What we do</a><a href="#events">Tournaments</a>
+        </div>
+        <a class="btn secondary" href="#join">Join us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">★ Roblox gaming community</div>
+        <h1>PLAY TOGETHER.<br><span>RISE TOGETHER.</span></h1>
+        <p class="lead">Welcome to Elite Nation Community — a place for Roblox players to connect, compete, share updates, and make every match count.</p>
+        <div class="actions">
+          <!-- Replace # with your Discord invite link -->
+          <a class="btn primary" href="#join">Join the community ↗</a>
+          <!-- Replace # with your Roblox group link -->
+          <a class="btn secondary" href="#join">Our Roblox group</a>
+        </div>
+        <div class="hero-note"><span><b>COMMUNITY</b> · Connect</span><span><b>TOURNAMENTS</b> · Compete</span><span><b>ANNOUNCEMENTS</b> · Stay updated</span></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Our community</div>
+          <h2>More than just a game.</h2>
+          <p>Elite Nation Community brings Roblox players together through friendly competition, community events, and shared experiences.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="icon">🤝</div><h3>Connect</h3><p>Meet other players, find teammates, and be part of an active gaming community.</p></article>
+          <article class="card"><div class="icon">🏆</div><h3>Compete</h3><p>Take part in tournaments, challenge other teams, and show what you can do.</p></article>
+          <article class="card"><div class="icon">📢</div><h3>Stay updated</h3><p>Keep up with event announcements, schedules, results, and community news.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Built for players</div>
+          <h2>Your community. Your stage.</h2>
+          <p>A central place to find the important things happening in Elite Nation Community.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="icon">🎮</div><h3>Roblox games</h3><p>Gather players around the games you enjoy and discover new teammates.</p></article>
+          <article class="card"><div class="icon">⚔️</div><h3>Events & matches</h3><p>Watch for tournament registration, match information, and event updates.</p></article>
+          <article class="card"><div class="icon">⭐</div><h3>Community highlights</h3><p>Celebrate winners, standout players, and memorable moments.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="wrap">
+        <div class="banner">
+          <div>
+            <div class="kicker">The competition starts here</div>
+            <h2>Ready for the next tournament?</h2>
+            <p>Check the official community channels for upcoming tournaments, registration details, rules, and schedules.</p>
+            <div class="notice">Tournament dates, open registrations, and results will be posted here once the event section is connected to your announcements.</div>
+          </div>
+          <a class="btn primary" href="#join">Get event updates ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Become a member</div>
+          <h2>Find your place in the nation.</h2>
+          <p>Join the community and keep an eye out for the next event.</p>
+        </div>
+        <div class="actions">
+          <!-- Add your real Discord invite and Roblox group URLs here -->
+          <a class="btn primary" href="https://discord.com" target="_blank" rel="noopener">Discord community ↗</a>
+          <a class="btn secondary" href="https://www.roblox.com" target="_blank" rel="noopener">Roblox group ↗</a>
+        </div>
+        <p style="text-align:center;color:#8f887c;font-size:11px;margin-top:18px">Website starter version — replace the buttons with your official links before sharing.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><span>© <span id="year"></span> Elite Nation Community</span><span>Built for the community. Powered by players.</span></div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
