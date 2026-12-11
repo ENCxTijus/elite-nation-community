@@ -25,15 +25,16 @@ body {
   font-family:Arial,sans-serif;
 }
 a {color:inherit;text-decoration:none}
-.wrap {width:min(1100px,calc(100% - 36px));margin:auto}
+button,input,select,textarea {font:inherit}
+.wrap {width:min(1100px,calc(100% - 32px));margin:auto}
 header {
   position:sticky;top:0;z-index:10;
-  background:rgba(9,9,9,.92);
+  background:rgba(9,9,9,.96);
   border-bottom:1px solid rgba(230,184,79,.2);
 }
 nav {
-  min-height:72px;display:flex;
-  align-items:center;justify-content:space-between;gap:12px;
+  min-height:72px;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:12px;padding:10px 0;
 }
 .brand {font-weight:900;letter-spacing:2px}
 .brand small {
@@ -45,9 +46,13 @@ nav {
   width:38px;height:38px;margin-right:8px;
   border:1px solid var(--gold);border-radius:10px;color:var(--gold);
 }
+.navlinks,.actions {
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+}
+.actions {justify-content:center}
 .btn {
   display:inline-flex;align-items:center;justify-content:center;
-  padding:12px 18px;border-radius:10px;
+  padding:11px 16px;border-radius:9px;
   font-weight:bold;font-size:13px;
   border:1px solid var(--gold);cursor:pointer;
 }
@@ -59,62 +64,68 @@ nav {
   color:var(--gold2);
   background:rgba(230,184,79,.06);
 }
-.hero {text-align:center;padding:100px 0 80px}
+.danger {border-color:#b44;color:#ffaaaa;background:#351616}
+.btn:disabled {opacity:.5;cursor:not-allowed}
+.hero {text-align:center;padding:85px 0 65px}
 .eyebrow {
-  color:var(--gold2);font-size:11px;
-  letter-spacing:3px;border:1px solid rgba(230,184,79,.2);
+  color:var(--gold2);font-size:11px;letter-spacing:3px;
+  border:1px solid rgba(230,184,79,.2);
   border-radius:30px;padding:9px 14px;
 }
-h1 {
-  font-size:clamp(42px,8vw,82px);
-  line-height:1;margin:28px 0 18px;
-}
+h1 {font-size:clamp(40px,8vw,78px);line-height:1;margin:28px 0 18px}
 h1 span {color:var(--gold)}
 .lead {
   color:var(--muted);max-width:610px;
   margin:0 auto 28px;line-height:1.8;
 }
-.actions {
-  display:flex;justify-content:center;
-  gap:12px;flex-wrap:wrap;
-}
-section {padding:60px 0}
-.section-head {text-align:center;margin-bottom:30px}
-.kicker {
-  color:var(--gold);font-size:11px;
-  letter-spacing:3px;text-transform:uppercase;
-}
-h2 {font-size:clamp(28px,5vw,42px)}
-.section-head p,.card p,.banner p {
-  color:var(--muted);line-height:1.7;
-}
-.grid {
-  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
-}
-.card {
+section {padding:48px 0}
+.section-head {text-align:center;margin-bottom:28px}
+.kicker {color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase}
+h2 {font-size:clamp(27px,5vw,40px);margin:12px 0}
+.section-head p,.card p {color:var(--muted);line-height:1.7}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card,.panel {
   background:var(--panel);
   border:1px solid rgba(230,184,79,.2);
-  border-radius:16px;padding:24px;min-height:180px;
+  border-radius:15px;padding:22px;
 }
-.card .icon {font-size:26px}
+.card {min-height:160px}
+.card .icon {font-size:25px}
 .card h3 {margin-bottom:8px}
-.banner {
-  border:1px solid rgba(230,184,79,.2);
-  border-radius:20px;padding:30px;
-  background:var(--panel);
+.panel {margin:18px 0}
+.panel h3 {margin-top:0;color:var(--gold2)}
+.muted {color:var(--muted)}
+.small {font-size:12px}
+.status {color:var(--gold2);text-align:center;margin:15px 0;font-size:13px}
+input,select,textarea {
+  width:100%;padding:12px;margin:6px 0 14px;
+  border-radius:8px;border:1px solid #49402d;
+  background:#0e0e0e;color:var(--text);
 }
+textarea {min-height:90px;resize:vertical}
+label {font-size:13px;color:var(--gold2)}
+.formgrid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formgrid .full {grid-column:1/-1}
+.item {padding:17px 0;border-bottom:1px solid #34302a}
+.item:last-child {border-bottom:0}
+.item h3 {margin:0 0 8px}
+.tag {
+  display:inline-block;padding:5px 9px;
+  border:1px solid #66552d;border-radius:20px;
+  color:var(--gold2);font-size:11px;margin:3px;
+}
+.row {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hidden {display:none!important}
+.notice {padding:12px;border-radius:8px;background:#201b10;color:var(--gold2);font-size:13px}
 footer {
   border-top:1px solid rgba(230,184,79,.2);
   padding:25px 0;color:var(--muted);font-size:12px;
 }
-#loginStatus {
-  color:var(--gold2);text-align:center;
-  margin-top:15px;font-size:13px;
-}
 @media(max-width:720px) {
   .grid {grid-template-columns:1fr}
-  .hero {padding:75px 0 55px}
-  nav {flex-wrap:wrap;padding:12px 0}
+  .hero {padding:65px 0 45px}
+  .formgrid {grid-template-columns:1fr}
+  .formgrid .full {grid-column:auto}
 }
 </style>
 </head>
@@ -129,7 +140,11 @@ footer {
     ELITE NATION
     <small>COMMUNITY</small>
   </a>
-  <a class="btn secondary" href="#join">Join us</a>
+  <div class="navlinks">
+    <a class="btn secondary" href="#tournaments">Tournaments</a>
+    <a class="btn secondary" href="#announcements">News</a>
+    <a class="btn secondary" href="#join">Join</a>
+  </div>
 </nav>
 </div>
 </header>
@@ -139,37 +154,21 @@ footer {
 <section class="hero">
 <div class="wrap">
   <div class="eyebrow">★ ROBLOX GAMING COMMUNITY</div>
-
   <h1>PLAY TOGETHER.<br><span>RISE TOGETHER.</span></h1>
-
   <p class="lead">
-    Welcome to Elite Nation Community — a place for Roblox players
-    to connect, compete, share updates, and make every match count.
+    Welcome to Elite Nation Community — connect, compete,
+    share updates and make every match count.
   </p>
 
   <div class="actions">
-    <a class="btn primary"
-       href="https://discord.gg/sbSQWZF24"
-       target="_blank" rel="noopener">
-       Join Discord ↗
-    </a>
-
-    <a class="btn secondary"
-       href="https://www.roblox.com/share/g/183421900"
-       target="_blank" rel="noopener">
-       Roblox Group ↗
-    </a>
+    <a class="btn primary" href="https://discord.gg/sbSQWZF24" target="_blank" rel="noopener">Join Discord ↗</a>
+    <a class="btn secondary" href="https://www.roblox.com/share/g/183421900" target="_blank" rel="noopener">Roblox Group ↗</a>
   </div>
 
-  <div id="loginStatus">Connect your Discord account to continue.</div>
-
-  <div class="actions" style="margin-top:18px">
-    <button class="btn primary" id="loginButton">
-      Login with Discord
-    </button>
-    <button class="btn secondary" id="logoutButton" style="display:none">
-      Logout
-    </button>
+  <div id="loginStatus" class="status">Checking login...</div>
+  <div class="actions">
+    <button class="btn primary" id="loginButton">Login with Discord</button>
+    <button class="btn secondary" id="logoutButton" style="display:none">Logout</button>
   </div>
 </div>
 </section>
@@ -181,67 +180,119 @@ footer {
     <h2>More than just a game.</h2>
     <p>Bringing Roblox players together through friendly competition and community events.</p>
   </div>
-
   <div class="grid">
-    <article class="card">
-      <div class="icon">🤝</div>
-      <h3>Connect</h3>
-      <p>Meet players, find teammates, and become part of our community.</p>
-    </article>
-
-    <article class="card">
-      <div class="icon">🏆</div>
-      <h3>Compete</h3>
-      <p>Participate in tournaments and challenge other teams.</p>
-    </article>
-
-    <article class="card">
-      <div class="icon">📢</div>
-      <h3>Announcements</h3>
-      <p>Stay updated with tournaments, schedules, and community news.</p>
-    </article>
+    <article class="card"><div class="icon">🤝</div><h3>Connect</h3><p>Meet players and find teammates.</p></article>
+    <article class="card"><div class="icon">🏆</div><h3>Compete</h3><p>Participate in tournaments and challenge other teams.</p></article>
+    <article class="card"><div class="icon">📢</div><h3>Announcements</h3><p>Stay updated with community news.</p></article>
   </div>
 </div>
 </section>
 
-<section id="features">
+<section id="tournaments">
 <div class="wrap">
   <div class="section-head">
-    <div class="kicker">Built for players</div>
-    <h2>Your community. Your stage.</h2>
+    <div class="kicker">Compete</div>
+    <h2>Upcoming Tournaments</h2>
+    <p>Explore tournaments and register to participate.</p>
   </div>
-
-  <div class="grid">
-    <article class="card">
-      <div class="icon">🎮</div>
-      <h3>Roblox Games</h3>
-      <p>Gather players around the games you enjoy.</p>
-    </article>
-
-    <article class="card">
-      <div class="icon">⚔️</div>
-      <h3>Tournaments</h3>
-      <p>Find tournament registration, match information, and results.</p>
-    </article>
-
-    <article class="card">
-      <div class="icon">⭐</div>
-      <h3>Highlights</h3>
-      <p>Celebrate winners and memorable community moments.</p>
-    </article>
-  </div>
+  <div id="tournamentList" class="panel">Loading tournaments...</div>
 </div>
 </section>
 
-<section id="events">
+<section id="announcements">
 <div class="wrap">
-  <div class="banner">
-    <div class="kicker">The competition starts here</div>
-    <h2>Ready for the next tournament?</h2>
-    <p>Check our community channels for upcoming tournaments, rules, and schedules.</p>
-    <a class="btn primary" href="https://discord.gg/sbSQWZF24">
-      Get Event Updates ↗
-    </a>
+  <div class="section-head">
+    <div class="kicker">Community News</div>
+    <h2>Announcements</h2>
+  </div>
+  <div id="announcementList" class="panel">Loading announcements...</div>
+</div>
+</section>
+
+<section id="adminDashboard" class="hidden">
+<div class="wrap">
+  <div class="section-head">
+    <div class="kicker">Authorized Access</div>
+    <h2>Admin Dashboard</h2>
+    <p id="adminWelcome">Website management</p>
+  </div>
+
+  <div class="panel">
+    <h3>Create Tournament</h3>
+    <form id="createTournamentForm">
+      <div class="formgrid">
+        <div>
+          <label>Tournament name</label>
+          <input id="tName" required maxlength="100" placeholder="Blox Fruits Championship">
+        </div>
+        <div>
+          <label>Game</label>
+          <input id="tGame" required maxlength="80" placeholder="Blox Fruits">
+        </div>
+        <div>
+          <label>Mode</label>
+          <select id="tMode">
+            <option>FFA</option><option>1v1</option><option>2v2</option>
+            <option>3v3</option><option>4v4</option>
+          </select>
+        </div>
+        <div>
+          <label>Maximum entries</label>
+          <input id="tMax" type="number" min="1" max="1000" value="32" required>
+        </div>
+        <div>
+          <label>Tournament date</label>
+          <input id="tDate" type="datetime-local">
+        </div>
+        <div>
+          <label>Prize</label>
+          <input id="tPrize" maxlength="150" placeholder="Optional">
+        </div>
+        <div class="full">
+          <label>Rules</label>
+          <textarea id="tRules" maxlength="3000" placeholder="Tournament rules..."></textarea>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Create Tournament</button>
+    </form>
+    <p id="createMessage" class="small muted"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Manage Tournaments</h3>
+    <div id="adminTournamentList">Loading...</div>
+  </div>
+
+  <div class="panel">
+    <h3>Manage Registrations</h3>
+    <div id="registrationList">Loading...</div>
+  </div>
+
+  <div class="panel">
+    <h3>Publish Announcement</h3>
+    <form id="announcementForm">
+      <label>Title</label>
+      <input id="aTitle" required maxlength="120">
+      <label>Announcement</label>
+      <textarea id="aContent" required maxlength="5000"></textarea>
+      <button class="btn primary" type="submit">Publish Announcement</button>
+    </form>
+    <p id="announcementMessage" class="small muted"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Manage Website Admins</h3>
+    <p class="muted small">Only the website owner can add or remove admins.</p>
+    <div id="ownerTools" class="hidden">
+      <form id="adminForm">
+        <label>Discord User ID</label>
+        <input id="newAdminId" inputmode="numeric" required placeholder="Discord ID">
+        <button class="btn primary" type="submit">Add Admin</button>
+      </form>
+      <div id="adminList">Loading...</div>
+      <p id="adminMessage" class="small muted"></p>
+    </div>
+    <p id="ownerMessage" class="muted small"></p>
   </div>
 </div>
 </section>
@@ -253,14 +304,9 @@ footer {
     <h2>Find your place in the nation.</h2>
     <p>Join Elite Nation Community today.</p>
   </div>
-
   <div class="actions">
-    <a class="btn primary" href="https://discord.gg/sbSQWZF24">
-      Discord Community
-    </a>
-    <a class="btn secondary" href="https://www.roblox.com/share/g/183421900">
-      Roblox Group
-    </a>
+    <a class="btn primary" href="https://discord.gg/sbSQWZF24">Discord Community</a>
+    <a class="btn secondary" href="https://www.roblox.com/share/g/183421900">Roblox Group</a>
   </div>
 </div>
 </section>
@@ -269,69 +315,130 @@ footer {
 
 <footer>
 <div class="wrap">
-  © <span id="year"></span> Elite Nation Community
-  · Built for the community.
+  © <span id="year"></span> Elite Nation Community · Built for the community.
 </div>
 </footer>
 
 <script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 <script type="module">
 import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const SUPABASE_URL =
-  "https://kpskkkctqkvobychowuf.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_x4_RJXw6oBQZXGKm0dzX8w_e1PlaKVj";
+const SUPABASE_URL = "https://kpskkkctqkvobychowuf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_x4_RJXw6oBQZXGKm0dzX8w_e1PlaKVj";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const loginButton = document.getElementById("loginButton");
-const logoutButton = document.getElementById("logoutButton");
-const statusText = document.getElementById("loginStatus");
+const $ = id => document.getElementById(id);
+
+let currentSession = null;
+let isAdmin = false;
+let isOwner = false;
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+function say(id, text) {
+  $(id).textContent = text;
+}
+
+function formatDate(value) {
+  if (!value) return "Date not announced";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? "Date not announced"
+    : date.toLocaleString();
+}
 
 function showSession(session) {
+  currentSession = session;
+
   if (session) {
-    const username =
+    const name =
       session.user.user_metadata?.full_name ||
       session.user.user_metadata?.name ||
       "Discord member";
 
-    statusText.textContent = "Logged in as " + username;
-    loginButton.style.display = "none";
-    logoutButton.style.display = "inline-flex";
+    say("loginStatus", "Logged in as " + name);
+    $("loginButton").style.display = "none";
+    $("logoutButton").style.display = "inline-flex";
   } else {
-    statusText.textContent = "Connect your Discord account to continue.";
-    loginButton.style.display = "inline-flex";
-    logoutButton.style.display = "none";
+    say("loginStatus", "Connect your Discord account to continue.");
+    $("loginButton").style.display = "inline-flex";
+    $("logoutButton").style.display = "none";
+    $("adminDashboard").classList.add("hidden");
+    isAdmin = false;
+    isOwner = false;
   }
 }
 
-loginButton.addEventListener("click", async () => {
-  statusText.textContent = "Connecting to Discord...";
+async function checkPermissions() {
+  if (!currentSession) return;
+
+  const { data: adminResult, error: adminError } =
+    await supabase.rpc("is_site_admin");
+
+  if (adminError) {
+    console.error("Admin check:", adminError);
+    return;
+  }
+
+  isAdmin = adminResult === true;
+
+  const { data: ownerResult, error: ownerError } =
+    await supabase.rpc("is_site_owner");
+
+  if (ownerError) {
+    console.error("Owner check:", ownerError);
+    return;
+  }
+
+  isOwner = ownerResult === true;
+
+  if (isAdmin) {
+    $("adminDashboard").classList.remove("hidden");
+    say("adminWelcome", isOwner ? "Welcome, Website Owner." : "Welcome, Website Admin.");
+
+    if (isOwner) {
+      $("ownerTools").classList.remove("hidden");
+      say("ownerMessage", "");
+      await loadAdmins();
+    } else {
+      $("ownerTools").classList.add("hidden");
+      say("ownerMessage", "Admin management is available to the website owner only.");
+    }
+
+    await loadAdminTournaments();
+    await loadRegistrations();
+  } else {
+    $("adminDashboard").classList.add("hidden");
+  }
+}
+
+$("loginButton").addEventListener("click", async () => {
+  say("loginStatus", "Connecting to Discord...");
 
   const { error } = await supabase.auth.signInWithOAuth({
     provider: "discord",
     options: {
-      redirectTo: window.location.href.split("?")[0]
+      redirectTo: window.location.origin + window.location.pathname
     }
   });
 
-  if (error) {
-    statusText.textContent = "Login error: " + error.message;
-  }
+  if (error) say("loginStatus", "Login error: " + error.message);
 });
 
-logoutButton.addEventListener("click", async () => {
+$("logoutButton").addEventListener("click", async () => {
   const { error } = await supabase.auth.signOut();
-
   if (error) {
-    statusText.textContent = error.message;
+    say("loginStatus", "Logout error: " + error.message);
   } else {
     showSession(null);
   }
@@ -339,14 +446,414 @@ logoutButton.addEventListener("click", async () => {
 
 supabase.auth.onAuthStateChange((event, session) => {
   showSession(session);
+  if (session) {
+    setTimeout(async () => {
+      await checkPermissions();
+      await loadTournaments();
+      await loadAnnouncements();
+    }, 0);
+  }
 });
 
-const { data, error } = await supabase.auth.getSession();
+async function loadTournaments() {
+  const box = $("tournamentList");
+  const { data, error } = await supabase
+    .from("tournaments")
+    .select("*")
+    .order("created_at", { ascending:false });
 
-if (error) {
-  statusText.textContent = "Session error: " + error.message;
+  if (error) {
+    box.textContent = "Could not load tournaments: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    box.innerHTML = '<p class="muted">No tournaments yet. Check back soon!</p>';
+    return;
+  }
+
+  box.innerHTML = data.map(t => `
+    <div class="item">
+      <div class="row">
+        <h3>${esc(t.name)}</h3>
+        <span class="tag">${esc(t.status || "upcoming")}</span>
+      </div>
+      <span class="tag">${esc(t.game)}</span>
+      <span class="tag">${esc(t.mode)}</span>
+      <p class="muted small">Date: ${esc(formatDate(t.tournament_date))}</p>
+      <p class="muted small">Prize: ${esc(t.prize || "Not announced")}</p>
+      <p class="muted small">Maximum entries: ${esc(t.max_teams ?? "Not specified")}</p>
+      <p>${esc(t.rules || "No rules provided.")}</p>
+      ${t.winner ? `<p><strong>Winner:</strong> ${esc(t.winner)}</p>` : ""}
+      ${t.result_notes ? `<p><strong>Results:</strong> ${esc(t.result_notes)}</p>` : ""}
+      <button class="btn primary" data-register="${esc(t.id)}"
+        ${!currentSession || !t.registration_open || t.status === "completed" ? "disabled" : ""}>
+        ${!currentSession ? "Login to Register" : t.registration_open && t.status !== "completed" ? "Register" : "Registration Closed"}
+      </button>
+    </div>
+  `).join("");
+
+  box.querySelectorAll("[data-register]").forEach(button => {
+    button.addEventListener("click", () => registerTournament(button.dataset.register));
+  });
+}
+
+async function registerTournament(tournamentId) {
+  if (!currentSession) {
+    alert("Please log in with Discord first.");
+    return;
+  }
+
+  const playerName = currentSession.user.user_metadata?.full_name ||
+    currentSession.user.user_metadata?.name || "Discord member";
+
+  const { error } = await supabase.from("registrations").insert({
+    tournament_id: tournamentId,
+    player_name: playerName,
+    auth_user_id: currentSession.user.id
+  });
+
+  if (error) {
+    alert("Registration failed: " + error.message);
+  } else {
+    alert("Registration successful!");
+    await loadTournaments();
+    if (isAdmin) await loadRegistrations();
+  }
+}
+
+async function loadAnnouncements() {
+  const box = $("announcementList");
+  const { data, error } = await supabase
+    .from("announcements")
+    .select("*")
+    .order("created_at", { ascending:false });
+
+  if (error) {
+    box.textContent = "Could not load announcements: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    box.innerHTML = '<p class="muted">No announcements yet.</p>';
+    return;
+  }
+
+  box.innerHTML = data.map(a => `
+    <div class="item">
+      <h3>${esc(a.title)}</h3>
+      <p>${esc(a.content)}</p>
+      <p class="muted small">${esc(formatDate(a.created_at))}</p>
+    </div>
+  `).join("");
+}
+
+$("createTournamentForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!isAdmin) return;
+
+  const dateValue = $("tDate").value;
+  const tournament = {
+    name: $("tName").value.trim(),
+    game: $("tGame").value.trim(),
+    mode: $("tMode").value,
+    max_teams: Number($("tMax").value),
+    tournament_date: dateValue ? new Date(dateValue).toISOString() : null,
+    prize: $("tPrize").value.trim(),
+    rules: $("tRules").value.trim(),
+    registration_open: true,
+    status: "upcoming"
+  };
+
+  const { error } = await supabase.from("tournaments").insert(tournament);
+
+  if (error) {
+    say("createMessage", "Error: " + error.message);
+  } else {
+    say("createMessage", "Tournament created successfully!");
+    $("createTournamentForm").reset();
+    await loadTournaments();
+    await loadAdminTournaments();
+  }
+});
+
+async function loadAdminTournaments() {
+  if (!isAdmin) return;
+
+  const box = $("adminTournamentList");
+  const { data, error } = await supabase
+    .from("tournaments")
+    .select("*")
+    .order("created_at", { ascending:false });
+
+  if (error) {
+    box.textContent = error.message;
+    return;
+  }
+
+  if (!data?.length) {
+    box.innerHTML = '<p class="muted">No tournaments to manage.</p>';
+    return;
+  }
+
+  box.innerHTML = data.map(t => `
+    <div class="item">
+      <h3>${esc(t.name)}</h3>
+      <p class="muted small">${esc(t.game)} · ${esc(t.mode)} · ${esc(t.status)}</p>
+      <div class="actions">
+        <button class="btn secondary" data-edit="${esc(t.id)}">Edit details</button>
+        <button class="btn secondary" data-result="${esc(t.id)}">Update result</button>
+        <button class="btn secondary" data-toggle="${esc(t.id)}" data-open="${t.registration_open}">
+          ${t.registration_open ? "Close Registration" : "Open Registration"}
+        </button>
+        <button class="btn danger" data-delete="${esc(t.id)}">Delete</button>
+      </div>
+    </div>
+  `).join("");
+
+  box.querySelectorAll("[data-edit]").forEach(b =>
+    b.addEventListener("click", () => editTournament(b.dataset.edit, data)));
+
+  box.querySelectorAll("[data-result]").forEach(b =>
+    b.addEventListener("click", () => editResult(b.dataset.result, data)));
+
+  box.querySelectorAll("[data-toggle]").forEach(b =>
+    b.addEventListener("click", () => toggleRegistration(b.dataset.toggle, b.dataset.open === "true")));
+
+  box.querySelectorAll("[data-delete]").forEach(b =>
+    b.addEventListener("click", () => deleteTournament(b.dataset.delete)));
+}
+
+async function editTournament(id, rows) {
+  const t = rows.find(x => x.id === id);
+  if (!t) return;
+
+  const name = prompt("Tournament name:", t.name);
+  if (name === null) return;
+  const game = prompt("Game:", t.game);
+  if (game === null) return;
+  const prize = prompt("Prize:", t.prize || "");
+  if (prize === null) return;
+  const rules = prompt("Rules:", t.rules || "");
+  if (rules === null) return;
+
+  const { error } = await supabase.from("tournaments").update({
+    name:name.trim(), game:game.trim(), prize, rules
+  }).eq("id", id);
+
+  if (error) alert(error.message);
+  else {
+    alert("Tournament updated.");
+    await loadTournaments();
+    await loadAdminTournaments();
+  }
+}
+
+async function editResult(id, rows) {
+  const t = rows.find(x => x.id === id);
+  if (!t) return;
+
+  const winner = prompt("Winner:", t.winner || "");
+  if (winner === null) return;
+  const resultNotes = prompt("Result details:", t.result_notes || "");
+  if (resultNotes === null) return;
+  const status = prompt("Status (upcoming, ongoing, completed):", t.status || "upcoming");
+  if (status === null) return;
+
+  const allowed = ["upcoming", "ongoing", "completed"];
+  if (!allowed.includes(status.toLowerCase())) {
+    alert("Use upcoming, ongoing or completed.");
+    return;
+  }
+
+  const { error } = await supabase.from("tournaments").update({
+    winner, result_notes:resultNotes, status:status.toLowerCase()
+  }).eq("id", id);
+
+  if (error) alert(error.message);
+  else {
+    alert("Result updated.");
+    await loadTournaments();
+    await loadAdminTournaments();
+  }
+}
+
+async function toggleRegistration(id, currentlyOpen) {
+  const { error } = await supabase.from("tournaments")
+    .update({registration_open:!currentlyOpen}).eq("id", id);
+
+  if (error) alert(error.message);
+  else {
+    await loadTournaments();
+    await loadAdminTournaments();
+  }
+}
+
+async function deleteTournament(id) {
+  if (!confirm("Delete this tournament and its registrations?")) return;
+
+  const { error: regError } = await supabase
+    .from("registrations").delete().eq("tournament_id", id);
+
+  if (regError) {
+    alert("Could not delete registrations: " + regError.message);
+    return;
+  }
+
+  const { error } = await supabase.from("tournaments").delete().eq("id", id);
+
+  if (error) alert(error.message);
+  else {
+    alert("Tournament deleted.");
+    await loadTournaments();
+    await loadAdminTournaments();
+    await loadRegistrations();
+  }
+}
+
+async function loadRegistrations() {
+  if (!isAdmin) return;
+
+  const box = $("registrationList");
+  const { data, error } = await supabase
+    .from("registrations")
+    .select("id, tournament_id, player_name, team_name, created_at, tournaments(name)")
+    .order("created_at", {ascending:false});
+
+  if (error) {
+    box.textContent = "Could not load registrations: " + error.message;
+    return;
+  }
+
+  if (!data?.length) {
+    box.innerHTML = '<p class="muted">No registrations yet.</p>';
+    return;
+  }
+
+  box.innerHTML = data.map(r => `
+    <div class="item row">
+      <div>
+        <strong>${esc(r.player_name)}</strong>
+        <p class="muted small">${esc(r.tournaments?.name || "Tournament")} · ${esc(formatDate(r.created_at))}</p>
+      </div>
+      <button class="btn danger" data-remove-registration="${esc(r.id)}">Remove</button>
+    </div>
+  `).join("");
+
+  box.querySelectorAll("[data-remove-registration]").forEach(b => {
+    b.addEventListener("click", async () => {
+      if (!confirm("Remove this registration?")) return;
+      const { error } = await supabase.from("registrations")
+        .delete().eq("id", b.dataset.removeRegistration);
+      if (error) alert(error.message);
+      else await loadRegistrations();
+    });
+  });
+}
+
+$("announcementForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!isAdmin) return;
+
+  const { error } = await supabase.from("announcements").insert({
+    title:$("aTitle").value.trim(),
+    content:$("aContent").value.trim()
+  });
+
+  if (error) {
+    say("announcementMessage", "Error: " + error.message);
+  } else {
+    say("announcementMessage", "Announcement published!");
+    $("announcementForm").reset();
+    await loadAnnouncements();
+  }
+});
+
+$("adminForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!isOwner) return;
+
+  const discordId = $("newAdminId").value.trim();
+
+  if (!/^\d{17,20}$/.test(discordId)) {
+    say("adminMessage", "Enter a valid Discord user ID.");
+    return;
+  }
+
+  if (discordId === "767612861215801365") {
+    say("adminMessage", "That account is already the owner.");
+    return;
+  }
+
+  const { error } = await supabase.from("admins").upsert({
+    discord_user_id:discordId,
+    role:"admin"
+  }, {onConflict:"discord_user_id"});
+
+  if (error) {
+    say("adminMessage", "Error: " + error.message);
+  } else {
+    say("adminMessage", "Admin added.");
+    $("adminForm").reset();
+    await loadAdmins();
+  }
+});
+
+async function loadAdmins() {
+  if (!isOwner) return;
+
+  const box = $("adminList");
+  const { data, error } = await supabase.from("admins")
+    .select("discord_user_id, role, created_at")
+    .order("created_at", {ascending:true});
+
+  if (error) {
+    box.textContent = "Could not load admins: " + error.message;
+    return;
+  }
+
+  if (!data?.length) {
+    box.innerHTML = '<p class="muted">No admins found.</p>';
+    return;
+  }
+
+  box.innerHTML = data.map(a => `
+    <div class="item row">
+      <div>
+        <strong>${esc(a.discord_user_id)}</strong>
+        <span class="tag">${esc(a.role)}</span>
+      </div>
+      ${a.role === "owner" ? "" : `<button class="btn danger" data-remove-admin="${esc(a.discord_user_id)}">Remove</button>`}
+    </div>
+  `).join("");
+
+  box.querySelectorAll("[data-remove-admin]").forEach(b => {
+    b.addEventListener("click", async () => {
+      if (!confirm("Remove this website admin?")) return;
+      const { error } = await supabase.from("admins")
+        .delete().eq("discord_user_id", b.dataset.removeAdmin)
+        .eq("role", "admin");
+
+      if (error) alert(error.message);
+      else await loadAdmins();
+    });
+  });
+}
+
+async function refreshEverything() {
+  await loadTournaments();
+  await loadAnnouncements();
+  await checkPermissions();
+}
+
+const { data: sessionData, error: sessionError } =
+  await supabase.auth.getSession();
+
+if (sessionError) {
+  say("loginStatus", "Login error: " + sessionError.message);
 } else {
-  showSession(data.session);
+  showSession(sessionData.session);
+  await refreshEverything();
 }
 </script>
 
