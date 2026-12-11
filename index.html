@@ -279,6 +279,7 @@ document.getElementById("year").textContent =
   new Date().getFullYear();
 </script>
 
+
 <script type="module">
 import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -286,8 +287,8 @@ import { createClient } from
 const SUPABASE_URL =
   "https://kpskkkctqkvobychowuf.supabase.co";
 
-// Replace this with your Supabase publishable/anon key.
-const SUPABASE_KEY = "sb_publishable_x4_RJXw6oBQZXGKm0dzX8w_e1PlaKVj";
+const SUPABASE_KEY =
+  "sb_publishable_x4_RJXw6oBQZXGKm0dzX8w_e1PlaKVj";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -295,32 +296,7 @@ const loginButton = document.getElementById("loginButton");
 const logoutButton = document.getElementById("logoutButton");
 const statusText = document.getElementById("loginStatus");
 
-loginButton.addEventListener("click", async () => {
-  statusText.textContent = "Connecting to Discord...";
-
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: "discord",
-    options: {
-      redirectTo: window.location.origin + window.location.pathname
-    }
-  });
-
-  if (error) {
-    statusText.textContent = "Login error: " + error.message;
-  }
-});
-
-logoutButton.addEventListener("click", async () => {
-  const { error } = await supabase.auth.signOut();
-
-  if (error) {
-    statusText.textContent = error.message;
-  }
-});
-
-async function updateLoginStatus() {
-  const { data: { session } } = await supabase.auth.getSession();
-
+function showSession(session) {
   if (session) {
     const username =
       session.user.user_metadata?.full_name ||
@@ -337,12 +313,41 @@ async function updateLoginStatus() {
   }
 }
 
-supabase.auth.onAuthStateChange(() => {
-  updateLoginStatus();
+loginButton.addEventListener("click", async () => {
+  statusText.textContent = "Connecting to Discord...";
+
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "discord",
+    options: {
+      redirectTo: window.location.href.split("?")[0]
+    }
+  });
+
+  if (error) statusText.textContent = "Login error: " + error.message;
 });
 
-updateLoginStatus();
+logoutButton.addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    statusText.textContent = error.message;
+  } else {
+    showSession(null);
+  }
+});
+
+supabase.auth.onAuthStateChange((event, session) => {
+  showSession(session);
+});
+
+const { data, error } = await supabase.auth.getSession();
+
+if (error) {
+  statusText.textContent = "Session error: " + error.message;
+} else {
+  showSession(data.session);
+}
 </script>
+
 
 </body>
 </html>
