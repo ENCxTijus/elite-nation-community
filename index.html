@@ -22,7 +22,7 @@ body {
   margin:0;
   background:radial-gradient(ellipse at 50% -15%,#3b2a0d 0,transparent 42%),var(--bg);
   color:var(--text);
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
 }
 a {color:inherit;text-decoration:none}
 .wrap {width:min(1100px,calc(100% - 36px));margin:auto}
@@ -167,7 +167,7 @@ footer {
     <button class="btn primary" id="loginButton">
       Login with Discord
     </button>
-    <button class="btn secondary" id="logoutButton" hidden>
+    <button class="btn secondary" id="logoutButton" style="display:none">
       Logout
     </button>
   </div>
@@ -279,7 +279,6 @@ document.getElementById("year").textContent =
   new Date().getFullYear();
 </script>
 
-
 <script type="module">
 import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -304,12 +303,12 @@ function showSession(session) {
       "Discord member";
 
     statusText.textContent = "Logged in as " + username;
-    loginButton.hidden = true;
-    logoutButton.hidden = false;
+    loginButton.style.display = "none";
+    logoutButton.style.display = "inline-flex";
   } else {
     statusText.textContent = "Connect your Discord account to continue.";
-    loginButton.hidden = false;
-    logoutButton.hidden = true;
+    loginButton.style.display = "inline-flex";
+    logoutButton.style.display = "none";
   }
 }
 
@@ -323,11 +322,14 @@ loginButton.addEventListener("click", async () => {
     }
   });
 
-  if (error) statusText.textContent = "Login error: " + error.message;
+  if (error) {
+    statusText.textContent = "Login error: " + error.message;
+  }
 });
 
 logoutButton.addEventListener("click", async () => {
   const { error } = await supabase.auth.signOut();
+
   if (error) {
     statusText.textContent = error.message;
   } else {
@@ -347,7 +349,6 @@ if (error) {
   showSession(data.session);
 }
 </script>
-
 
 </body>
 </html>
